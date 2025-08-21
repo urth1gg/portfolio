@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+/* Hacker-style theme: black background, neon green text */
+:root {
+  --background: #000000; /* pure black */
+  --foreground: #00ff41; /* neon green */
+  --foreground-dim: rgba(0, 255, 65, 0.65); /* slightly dimmer */
+  --accent: #00e030;
+  --muted: rgba(0, 255, 65, 0.22);
+}
+
+/* Removed @theme block — keep font variables via injected classes from layout.tsx */
+/* --font-geist-sans and --font-geist-mono are used via classnames in layout.tsx */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #00ff41;
+  }
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* use a monospace stack for the old-school terminal look */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.07);
+}
+
+/* Links, buttons and interactive elements */
+a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button, .btn {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+
+.bg-background {
+  background-color: var(--background) !important;
+}
+
+.text-foreground {
+  color: var(--foreground) !important;
+}
+
+/* Muted text */
+.text-muted, .muted {
+  color: var(--foreground-dim) !important;
+}
+
+/* Simple glow for headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--foreground);
+  text-shadow: 0 0 8px rgba(0,255,65,0.12);
+}
+
+/* Adjust common Tailwind utility uses in the project to maintain the theme */
+.border-foreground\/10 {
+  border-color: rgba(0,255,65,0.08) !important;
+}
+
+.bg-foreground\/5 {
+  background-color: rgba(0,255,65,0.05) !important;
+}
+
+.bg-foreground\/10 {
+  background-color: rgba(0,255,65,0.1) !important;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0,255,65,0.12);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,255,65,0.22);
+}
+
+/* Hacker CV — compact packing overrides used when body has .hacker-theme */
+.hacker-theme {
+  /* Further increased base font size for readability */
+  font-size: clamp(15px, 1.05vw + 10px, 18px);
+  line-height: 1.38;
+  letter-spacing: 0.2px;
+}
+
+.hacker-theme body {
+  margin: 0;
+}
+
+/* Make containers narrower and tighter */
+.hacker-theme .max-w-6xl { max-width: 980px !important; }
+.hacker-theme .max-w-4xl { max-width: 760px !important; }
+
+/* Compact nav */
+.hacker-theme nav .max-w-6xl { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; }
+.hacker-theme nav h1 { font-size: 0.95rem !important; }
+
+/* Shorter hero */
+.hacker-theme section#home { min-height: 34vh !important; padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; }
+.hacker-theme h1 { font-size: 1.9rem !important; margin-bottom: 0.4rem !important; }
+.hacker-theme h2 { font-size: 1.5rem !important; }
+.hacker-theme h3 { font-size: 1.02rem !important; }
+
+/* CV specific layout helpers */
+.cv-grid { display:grid; grid-template-columns: 300px 1fr; gap: 1.6rem; align-items:start; }
+@media (min-width: 1400px) {
+  .cv-grid { grid-template-columns: 330px 1fr; }
+}
+@media (max-width: 767px) { .cv-grid { display:block; }
+  .cv-grid > aside { margin-bottom: 1.5rem; }
+}
+
+/* Profile header (avatar + name/summary) */
+.profile-header { display:flex; align-items:flex-start; gap:1.25rem; }
+.profile-header img { flex-shrink:0; }
+@media (max-width: 640px) {
+  .profile-header { flex-direction:column; align-items:center; text-align:center; }
+  .profile-header h1 { width:100%; }
+}
+.hacker-theme p { margin-bottom: 0.4rem !important; }
+
+/* Compact section spacing */
+.hacker-theme section { padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; }
+.hacker-theme .py-20 { padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; }
+.hacker-theme .py-12 { padding-top: 0.45rem !important; padding-bottom: 0.45rem !important; }
+.hacker-theme .mb-16 { margin-bottom: 0.5rem !important; }
+.hacker-theme .mb-12 { margin-bottom: 0.4rem !important; }
+.hacker-theme .mb-8 { margin-bottom: 0.35rem !important; }
+.hacker-theme .mb-6 { margin-bottom: 0.25rem !important; }
+
+/* Compact project cards */
+.hacker-theme .h-48 { height: 96px !important; }
+.hacker-theme .h-40 { height: 88px !important; }
+.hacker-theme .p-6 { padding: 0.5rem !important; }
+.hacker-theme .p-4 { padding: 0.35rem !important; }
+.hacker-theme .gap-8 { gap: 0.45rem !important; }
+.hacker-theme .gap-6 { gap: 0.35rem !important; }
+.hacker-theme .text-4xl { font-size: 1.6rem !important; }
+.hacker-theme .text-3xl { font-size: 1.2rem !important; }
+
+/* Tighter lists and badges */
+.hacker-theme .space-y-2 > * + * { margin-top: 0.22rem !important; }
+.hacker-theme .px-3 { padding-left: 0.35rem !important; padding-right: 0.35rem !important; }
+.hacker-theme .px-2 { padding-left: 0.3rem !important; padding-right: 0.3rem !important; }
+.hacker-theme .py-1 { padding-top: 0.15rem !important; padding-bottom: 0.15rem !important; }
+
+/* Reduce footer footprint */
+.hacker-theme footer { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+
+/* Reduce whitespace in skills/contact grids */
+.hacker-theme .gap-8, .hacker-theme .gap-6 { gap: 0.5rem !important; }
+
+/* Make links subtle and inline-like */
+.hacker-theme a { text-decoration: underline dotted; }
+
+/* Optional: emulate terminal separators */
+.hacker-theme .separator { display: block; border-top: 1px dashed rgba(0,255,65,0.06); margin: 0.5rem 0 !important; }
+
+/* Ensure these compact rules are applied even when Tailwind utilities exist */
+.hacker-theme * { box-sizing: border-box; }
+
+/* === Animated infinite grid background === */
+.bg-grid-wrapper { position:relative; min-height:100vh; overflow:hidden; }
+.bg-grid-layer { position:absolute; inset:0; background:
+    linear-gradient(rgba(0,255,65,0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,65,0.09) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px; animation:grid-pan 18s linear infinite; }
+@media (min-width:900px){ .bg-grid-layer { background-size:56px 56px,56px 56px; } }
+.bg-grid-fade { position:absolute; inset:0; pointer-events:none; background:
+  radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 55%, #000 100%),
+  linear-gradient(#00000088, #000000 55%);
+  mix-blend-mode:normal; }
+@keyframes grid-pan { 0% { transform:translate3d(0,0,0); } 100% { transform:translate3d(-48px,-48px,0); } }
+@media (prefers-reduced-motion:reduce){ .bg-grid-layer { animation:none; } }
+/* ensure content sits above */
+.bg-grid-wrapper > *:not(.bg-grid-layer):not(.bg-grid-fade) { position:relative; z-index:1; }
+
+/* ===== CV Redesign ===== */
+.cv-wrapper { max-width:1180px; margin:0 auto; padding:2.2rem 2rem 1.5rem; }
+.cv-shell { display:grid; grid-template-columns: 280px 1fr; gap:2.4rem; align-items:start; }
+@media (min-width:1500px){ .cv-shell { grid-template-columns:300px 1fr; } }
+@media (max-width:900px){ .cv-shell { grid-template-columns:1fr; } .cv-pane { border-right:none; padding-right:0; } }
+.cv-pane { position:relative; padding-right:1.5rem; border-right:1px dashed rgba(0,255,65,0.15); }
+.cv-avatar { margin-bottom:1rem; display:flex; justify-content:center; }
+.cv-avatar { position:relative; }
+.cv-avatar img.hacker-portrait {
+  filter: grayscale(100%) contrast(1.25) brightness(1.15) hue-rotate(95deg) saturate(2.8);
+  box-shadow: 0 0 0 1px rgba(0,255,65,0.35), 0 0 22px -4px rgba(0,255,65,0.5), 0 0 60px -15px rgba(0,255,65,0.4);
+  background: radial-gradient(circle at 30% 30%, rgba(0,255,65,0.15), rgba(0,255,65,0) 60%);
+}
+/* Subtle scanline overlay */
+.cv-avatar::after { content:""; position:absolute; inset:0; pointer-events:none; border-radius:50%;
+  background: repeating-linear-gradient(to bottom, rgba(0,255,65,0.08) 0 2px, transparent 2px 4px);
+  mix-blend-mode: overlay; opacity:.35;
+}
+.cv-title { font-size:1.9rem; margin:0 0 .25rem; }
+.cv-role { font-weight:600; }
+.cv-blurb { margin:.4rem 0 1.2rem; font-size:.9rem; line-height:1.35; }
+.dim { color:var(--foreground-dim); }
+.cv-block { margin-bottom:1.4rem; }
+.cv-block h2 { font-size:1rem; letter-spacing:.5px; margin:0 0 .45rem; text-transform:uppercase; }
+.cv-list { list-style:none; padding:0; margin:0; font-size:.75rem; line-height:1.45; }
+.cv-list li { display:flex; gap:.4rem; }
+.cv-list li span { width:58px; flex-shrink:0; color:var(--foreground); }
+.cv-tags { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:.3rem .55rem; }
+.cv-tags li { font-size:.68rem; padding:.15rem .4rem; border:1px solid rgba(0,255,65,0.25); border-radius:3px; background:rgba(0,255,65,0.05); }
+.cv-main { min-width:0; }
+.cv-section { margin-bottom:2.1rem; }
+.cv-section h2 { font-size:1.05rem; margin:0 0 .7rem; position:relative; }
+.cv-section h2::after { content:""; position:absolute; left:0; bottom:-4px; width:140px; height:1px; background:linear-gradient(90deg,var(--foreground) 0%,rgba(0,255,65,0) 100%); }
+.projects { display:grid; gap:1.1rem; }
+.proj-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:.15rem; }
+.proj-header h3 { font-size:.9rem; margin:0; }
+.proj-link { font-size:.65rem; text-transform:uppercase; letter-spacing:1px; padding:.18rem .45rem; border:1px solid rgba(0,255,65,0.3); border-radius:3px; background:rgba(0,255,65,0.06); text-decoration:none; }
+.proj-desc { font-size:.95rem; line-height:1.4; margin:0; }
+.cv-foot { margin-top:1rem; text-align:center; font-size:.6rem; letter-spacing:1px; opacity:.85; }
+.small-line { line-height:1.35; }
+/* typing animation */
+.caret { display:inline-block; margin-left:2px; width:8px; animation:blink 1s steps(1,end) infinite; }
+@keyframes blink { 50% { opacity:0; } }
+.typing-controls { position:sticky; top:0; display:flex; justify-content:flex-end; padding:0 0 .5rem; }
+.stop-btn { font-size:.6rem; letter-spacing:1px; padding:.25rem .5rem; border:1px solid rgba(0,255,65,0.4); background:rgba(0,255,65,0.08); border-radius:3px; text-transform:uppercase; cursor:pointer; }
+.stop-btn:disabled { opacity:.35; cursor:default; }
+@media print { body { background:#fff; color:#111; } .cv-foot, .proj-link { display:none !important; } .cv-pane { border-color:#333; } }
