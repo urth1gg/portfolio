@@ -18,7 +18,10 @@ export default function Page() {
       <div className="cv-shell">
         <aside className="cv-pane">
           <div className="cv-avatar">
-            <Image src="https://urth1g.github.io/d0f105ffe3f49928e7f9ca227fa70fee.png" alt="Profile" width={150} height={150} className="rounded-[100%] hacker-portrait border border-foreground/30" />
+            <Image style={{
+              width: "166px !important",
+              height: "166px !important"
+            }}src="https://urth1g.github.io/d0f105ffe3f49928e7f9ca227fa70fee.png" alt="Profile" width={166} height={166} className="rounded-[100%] h-[150px] hacker-portrait border border-foreground/30" />
           </div>
           <h1 className="cv-title">Djordje</h1>
           <p className="cv-role">Full Stack Developer</p>
