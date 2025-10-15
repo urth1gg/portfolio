@@ -2,9 +2,9 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 
 export interface Project { name: string; url?: string; description: string; label?: string }
-interface Props { projects: Project[]; summary?: string; }
+interface Props { projects: Project[]; summary?: string; title?: string; }
 
-export default function ProjectsTyping({ projects, summary }: Props) {
+export default function ProjectsTyping({ projects, summary, title }: Props) {
   /* Linear step engine: steps = [title0, desc0, title1, desc1, ...].
      Each tick: type 1 char of summary (if any left) + 1 char of active step.
      Prevents skips and ensures strict ordering. */
@@ -120,7 +120,7 @@ export default function ProjectsTyping({ projects, summary }: Props) {
           </p>
         </div>
       )}
-      <h2>Selected Projects</h2>
+      <h2>{title || 'Selected Projects'}</h2>
       <div className="projects">
         {projects.map((p, i) => {
           const title = titleProgress[i];

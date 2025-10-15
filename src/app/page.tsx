@@ -48,18 +48,15 @@ export default function Page() {
             projects={projects}
           />
 
-          <div className="cv-block mt-8">
-            <h2>Projects for Learning</h2>
-            <div className="projects">
-              <article className="proj">
-                <header className="proj-header">
-                  <h3>Advanced React Playground</h3>
-                  <a className="proj-link" href="https://react-advanced-git-main-djordje-jevremvoics-projects.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a>
-                </header>
-                <p className="proj-desc dim">Exploring features and patterns beyond everyday usage, with a focus on learning and showcasing best practices. Includes Suspense, lazy loading, concurrent rendering, custom hooks, context/reducer patterns, portals, compound components, and ref forwarding.</p>
-              </article>
-            </div>
-          </div>
+          <ProjectsTyping
+            title="Skill building projects"
+            projects={[{
+              name: "Advanced React Playground",
+              url: "https://react-advanced-git-main-djordje-jevremvoics-projects.vercel.app/",
+              description: "Exploring features and patterns beyond everyday usage, with a focus on learning and showcasing best practices. Includes Suspense, lazy loading, concurrent rendering, custom hooks, portals, compound components.",
+              label: "Live"
+            }]}
+          />
         </section>
       </div>
     </main>
