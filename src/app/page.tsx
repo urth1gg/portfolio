@@ -47,6 +47,19 @@ export default function Page() {
             summary={`Full-Stack Developer with 7+ years of freelance experience and a 100% success rate across 25 projects. Delivered systems in Rust (anti-cheat, scraping), Go (task runners), JavaScript/TypeScript (search engines, admin panels), and Three.js (3D tools). Built full product platforms end-to-end, from backend architecture to frontend UI and infrastructure. Also experienced in WordPress and Shopify development, including custom (unpublished) plugins. Strong background in scripting with SourcePawn (CS:GO modding language similar to C), used for gameplay mechanics and server-side logic.`}
             projects={projects}
           />
+
+          <div className="cv-block mt-8">
+            <h2>Projects for Learning</h2>
+            <div className="projects">
+              <article className="proj">
+                <header className="proj-header">
+                  <h3>Advanced React Playground</h3>
+                  <a className="proj-link" href="https://react-advanced-git-main-djordje-jevremvoics-projects.vercel.app/" target="_blank" rel="noopener noreferrer">Live</a>
+                </header>
+                <p className="proj-desc dim">Exploring features and patterns beyond everyday usage, with a focus on learning and showcasing best practices. Includes Suspense, lazy loading, concurrent rendering, custom hooks, context/reducer patterns, portals, compound components, and ref forwarding.</p>
+              </article>
+            </div>
+          </div>
         </section>
       </div>
     </main>
